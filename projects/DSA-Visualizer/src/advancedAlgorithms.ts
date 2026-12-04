@@ -150,7 +150,7 @@ export function redBlackInorder(root: RedBlackNode | null): number[] {
 
 export const WEIGHTED_GRAPH_EDGES: readonly [string, string, number][] = [
   ["A", "B", 2], ["A", "C", 2], ["B", "D", 2], ["B", "E", 2],
-  ["C", "F", 2], ["C", "G", 4], ["D", "E", 2], ["E", "F", 2], ["F", "G", 2],
+  ["C", "F", 2], ["C", "G", 5], ["D", "E", 2], ["E", "F", 2], ["F", "G", 2],
 ];
 
 const GRID_COORDS: Record<string, { x: number; y: number }> = {
