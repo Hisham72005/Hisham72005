@@ -41,9 +41,10 @@ static void test_idle_cpu(void) {
     const Process p[] = {{7, 4, 2, 0}, {8, 9, 1, 0}};
     Schedule s;
     assert(run_scheduler(SCHEDULE_FCFS, p, 2, 0, &s) == 0);
-    assert(s.segment_count == 3);
+    assert(s.segment_count == 4);
     assert(s.gantt[0].pid == -1 && s.gantt[0].start_time == 0 && s.gantt[0].end_time == 4);
-    assert(s.gantt[2].pid == -1);
+    assert(s.gantt[2].pid == -1 && s.gantt[2].start_time == 6 && s.gantt[2].end_time == 9);
+    assert(s.gantt[3].pid == 8);
     assert(s.metrics[0].waiting_time == 0);
 }
 static void test_validation_and_order(void) {
