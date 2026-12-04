@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hisham-inventory-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./projects/Inventory-Management-API/Dockerfile
+    dockerContext: ./projects/Inventory-Management-API
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_MINUTES
+        value: "30"
