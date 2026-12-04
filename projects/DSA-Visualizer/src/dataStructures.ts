@@ -106,9 +106,9 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
     }
   } else {
     const stack = [start];
+    const discovered = new Set<string>([start]);
     while (stack.length) {
       const current = stack.pop()!;
-      if (visited.has(current)) continue;
       visited.add(current);
       steps.push({
         current,
@@ -116,8 +116,11 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
         frontier: [...stack],
         message: `Pop and visit node ${current}. Add unvisited neighbours to the stack.`,
       });
-      const neighbours = (adjacency.get(current) ?? []).filter((node) => !visited.has(node)).reverse();
+      const neighbours = (adjacency.get(current) ?? [])
+        .filter((node) => !discovered.has(node))
+        .reverse();
       for (const neighbour of neighbours) {
+        discovered.add(neighbour);
         stack.push(neighbour);
       }
       if (neighbours.length) {
