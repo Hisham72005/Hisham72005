@@ -21,17 +21,16 @@ I enjoy turning computer-science concepts into practical software. I am building
 
 ### 1. [AlgoLab — DSA Visualizer](projects/DSA-Visualizer/)
 
-An interactive algorithms lab built with React, TypeScript, Vite, and Vitest.
+An interactive algorithms and data-structures lab built with React, TypeScript, Vite, and Vitest.
 
-- Five sorting algorithms: Bubble, Selection, Insertion, Merge, and Quick Sort
-- Linear and Binary Search visualizations
-- Step-by-step playback with play, pause, previous, next, reset, and speed controls
-- Live comparison, swap, and write counters
-- Big-O complexity explanations and algorithm notes
-- Unit tests for sorting/searching correctness and edge cases
-- GitHub Actions CI for tests and production build
+- Five sorting algorithms and Linear/Binary Search with synchronized pseudocode walkthroughs
+- Stack, Queue, Singly Linked List, Binary Search Tree, AVL Tree, and Red-Black Tree playgrounds
+- Animated BFS and DFS plus weighted Dijkstra and A* pathfinding with selectable start and goal nodes
+- Live graph distances, frontier state, shortest-path highlighting, and operation explanations
+- Unit tests for sorting/searching, balanced-tree invariants, and shortest-path correctness
+- GitHub Actions CI for tests and the TypeScript/Vite production build
 
-**Status:** Initial interactive v1 complete; all 25 unit tests and the production build pass in GitHub Actions.
+**Status:** Advanced v2 feature branch implemented; 50 automated tests and the production build pass in GitHub Actions. Pull request #2 is open for review.
 
 ### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
