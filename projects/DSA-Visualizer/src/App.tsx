@@ -73,19 +73,17 @@ export default function App() {
   useEffect(() => {
     if (!isPlaying) return;
     const delay = Math.round(1050 - speed * 9);
-    const timer = window.setInterval(() => {
-      setStepIndex((current) => {
-        if (current >= steps.length - 1) {
-          setIsPlaying(false);
-          return current;
-        }
-        const next = current + 1;
-        if (next === steps.length - 1) setIsPlaying(false);
-        return next;
-      });
+    const timer = window.setTimeout(() => {
+      const next = stepIndex + 1;
+      if (next >= steps.length) {
+        setIsPlaying(false);
+        return;
+      }
+      setStepIndex(next);
+      if (next === steps.length - 1) setIsPlaying(false);
     }, delay);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, speed, steps.length]);
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, speed, steps.length, stepIndex]);
 
   function generateArray() {
     setIsPlaying(false);
@@ -241,7 +239,7 @@ export default function App() {
                 <div className="playback-buttons">
                   <button className="icon-button" title="Reset" aria-label="Reset" onClick={reset} disabled={!steps.length}>↺</button>
                   <button className="icon-button" title="Previous step" aria-label="Previous step" onClick={stepBackward} disabled={!steps.length || stepIndex === 0}>‹</button>
-                  <button className="play-button" onClick={() => { if (!steps.length) runAlgorithm(); else if (isComplete) reset(); else setIsPlaying(!isPlaying); }}>
+                  <button className="play-button" onClick={() => { if (!steps.length) runAlgorithm(); else if (isComplete) { setStepIndex(0); setIsPlaying(true); } else setIsPlaying(!isPlaying); }}>
                     {isPlaying ? "Ⅱ" : isComplete ? "↻" : "▶"} <span>{isPlaying ? "Pause" : isComplete ? "Replay" : steps.length ? "Resume" : "Run algorithm"}</span>
                   </button>
                   <button className="icon-button" title="Next step" aria-label="Next step" onClick={stepForward} disabled={!steps.length || isComplete}>›</button>
