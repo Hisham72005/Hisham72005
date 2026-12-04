@@ -8,6 +8,7 @@ I enjoy turning computer-science concepts into practical software. I am building
 [![Student Management System CI](https://github.com/Hisham72005/StudentManagementSystem/actions/workflows/ci.yml/badge.svg)](https://github.com/Hisham72005/StudentManagementSystem/actions/workflows/ci.yml)
 [![DSA Visualizer CI](https://github.com/Hisham72005/Hisham72005/actions/workflows/dsa-visualizer.yml/badge.svg)](https://github.com/Hisham72005/Hisham72005/actions/workflows/dsa-visualizer.yml)
 [![SemesterScore CI](https://github.com/Hisham72005/SemesterScore/actions/workflows/ci.yml/badge.svg)](https://github.com/Hisham72005/SemesterScore/actions/workflows/ci.yml)
+[![OS Scheduling CI](https://github.com/Hisham72005/Hisham72005/actions/workflows/os-scheduling.yml/badge.svg)](https://github.com/Hisham72005/Hisham72005/actions/workflows/os-scheduling.yml)
 
 ## About me
 
@@ -30,7 +31,7 @@ An interactive algorithms and data-structures lab built with React, TypeScript, 
 - Unit tests for sorting/searching, balanced-tree invariants, and shortest-path correctness
 - GitHub Actions CI for tests and the TypeScript/Vite production build
 
-**Status:** Advanced v2 feature branch implemented; 50 automated tests and the production build pass in GitHub Actions. Pull request #2 is open for review.
+**Status:** v2 merged into `main`; 50 automated tests and the production build passed in GitHub Actions.
 
 ### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
@@ -52,6 +53,18 @@ A C11 command-line GPA calculator.
 - Input validation and documented calculation assumptions
 - Make-based build and regression tests
 - GitHub Actions CI with GCC and Clang
+
+### 4. [CPU Scheduling Simulator](projects/OS-Scheduling-Simulator/)
+
+A C11 command-line simulator for classic operating-systems CPU scheduling policies.
+
+- FCFS, non-preemptive SJF, non-preemptive Priority, and Round Robin
+- Gantt chart with idle CPU intervals
+- Per-process completion, waiting, turnaround, and response metrics
+- Input validation, deterministic tie-breaking, and bounded simulation state
+- C assertion-based tests, strict compiler warnings, Makefile, and GitHub Actions CI
+
+**Status:** Initial implementation on a feature branch; automated CI verification and review are next.
 
 ## Technologies used in projects
 
@@ -77,10 +90,10 @@ I keep project experience separate from topics I am still studying. The reposito
 See [PORTFOLIO_ROADMAP.md](PORTFOLIO_ROADMAP.md) for project status and acceptance criteria.
 
 Next projects I plan to build:
-1. Operating Systems Simulator
-2. Database-backed Inventory API
-3. Reproducible Machine Learning Study
-4. Network Monitoring Utility
+1. Database-backed Inventory API
+2. Reproducible Machine Learning Study
+3. Network Monitoring Utility
+4. Memory Management and Page Replacement Simulator
 
 ## Connect
 
