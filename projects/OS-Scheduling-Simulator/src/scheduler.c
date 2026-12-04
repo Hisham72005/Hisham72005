@@ -4,11 +4,20 @@
 #include <string.h>
 
 static int validate_input(const Process processes[], int count, const Schedule *schedule) {
-    int i;
+    long long total_burst = 0;
+    int max_arrival = 0;
+    int i, j;
     if (processes == NULL || schedule == NULL || count < 1 || count > MAX_PROCESSES) return 0;
     for (i = 0; i < count; ++i) {
         if (processes[i].pid < 0 || processes[i].arrival_time < 0 || processes[i].burst_time <= 0) return 0;
+        total_burst += processes[i].burst_time;
+        if (processes[i].arrival_time > max_arrival) max_arrival = processes[i].arrival_time;
+        for (j = 0; j < i; ++j) {
+            if (processes[i].pid == processes[j].pid) return 0;
+        }
     }
+    /* Bound total simulated time and worst-case one-unit RR slices. */
+    if (total_burst + count > MAX_SEGMENTS || total_burst + max_arrival > INT_MAX) return 0;
     return 1;
 }
 
