@@ -34,7 +34,7 @@ jobs:
       - name: Compile
         run: python -m compileall -q app tests alembic
       - name: Run API integration tests
-        run: pytest
+        run: python -m pytest
       - name: Verify database migration
         env:
           DATABASE_URL: sqlite:///./ci-inventory.db
