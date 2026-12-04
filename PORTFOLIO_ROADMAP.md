@@ -8,9 +8,9 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 
 - **Area:** Algorithms, data structures, complexity analysis, interactive frontend engineering
 - **Stack:** React 18, TypeScript, Vite, CSS, Vitest
-- **Status:** Complete (v1) — all 25 unit tests and the production build pass in GitHub Actions.
-- **Implemented:** Bubble, Selection, Insertion, Merge, and Quick Sort; Linear and Binary Search; immutable algorithm step snapshots; playback controls; speed and array-size controls; operation counters; Big-O notes; responsive UI; unit tests; GitHub Actions workflow.
-- **Next improvements:** Stack, queue, linked-list, tree, and graph visualizations; BFS/DFS/Dijkstra; synchronized code panel; custom input; end-to-end browser tests.
+- **Status:** Complete (v2) — merged into `main`; 50 automated tests and the production build passed in GitHub Actions.
+- **Implemented:** Five sorting algorithms; Linear/Binary Search; Stack, Queue, Singly Linked List, BST, AVL, and Red-Black trees; BFS/DFS; weighted Dijkstra and A*; synchronized pseudocode walkthroughs; responsive UI; Vitest coverage; GitHub Actions workflow.
+- **Next improvements:** Custom graph editor, editable inputs, rotation/recoloring timelines, browser end-to-end tests, and an actual sandboxed code runner.
 - **Evidence:** [Project folder](projects/DSA-Visualizer/) · [CI workflow](.github/workflows/dsa-visualizer.yml)
 
 ## 2. SemesterScore
@@ -29,13 +29,13 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 - **Still required before production:** Deploy to a hosting account, configure secrets and domain/CORS, complete a security/privacy review, and add operational monitoring, backups, rate limiting, session/token revocation, and browser end-to-end tests.
 - **Evidence:** [Repository](https://github.com/Hisham72005/StudentManagementSystem) · [CI checks](https://github.com/Hisham72005/StudentManagementSystem/actions) · [Deployment guide](https://github.com/Hisham72005/StudentManagementSystem/blob/main/DEPLOYMENT.md)
 
-## 4. Operating Systems Simulator
+## 4. CPU Scheduling Simulator
 
-- **Area:** Systems programming and operating systems
-- **Proposed stack:** C
-- **Status:** Planned
-- **Planned capabilities:** FCFS, SJF, Round Robin, priority scheduling, and memory-allocation demonstrations.
-- **Definition of done:** Reproducible sample inputs, expected outputs, tests, and explanations of trade-offs.
+- **Area:** Operating systems, process scheduling, C programming, algorithm analysis
+- **Stack:** C11, Make, GCC/Clang, GitHub Actions
+- **Status:** In progress — implementation complete and GitHub Actions build/tests pass; pull request #3 is open for review.
+- **Implemented:** FCFS, non-preemptive SJF, non-preemptive Priority, Round Robin, Gantt chart, idle CPU intervals, completion/waiting/turnaround/response metrics, deterministic tie-breaking, input validation, and assertion-based tests.
+- **Evidence:** [Project folder](projects/OS-Scheduling-Simulator/) · [CI workflow](.github/workflows/os-scheduling.yml)
 
 ## 5. Database-backed Inventory API
 
