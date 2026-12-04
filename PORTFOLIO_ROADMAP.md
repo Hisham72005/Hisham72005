@@ -37,15 +37,7 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 - **Implemented:** FCFS, non-preemptive SJF, non-preemptive Priority, Round Robin, Gantt chart, idle CPU intervals, completion/waiting/turnaround/response metrics, deterministic tie-breaking, input validation, and assertion-based tests.
 - **Evidence:** [Project folder](projects/OS-Scheduling-Simulator/) · [CI workflow](.github/workflows/os-scheduling.yml)
 
-## 5. Operating Systems Simulator
-
-- **Area:** Systems programming and operating systems
-- **Proposed stack:** C
-- **Status:** Planned
-- **Planned capabilities:** FCFS, SJF, Round Robin, priority scheduling, and memory-allocation demonstrations.
-- **Definition of done:** Reproducible sample inputs, expected outputs, tests, and explanations of trade-offs.
-
-## 6. Database-backed Inventory API
+## 5. Database-backed Inventory API
 
 - **Area:** Backend development, SQL, data modelling
 - **Proposed stack:** Python + FastAPI + PostgreSQL
@@ -53,7 +45,7 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 - **Planned capabilities:** Products, categories, stock movements, validation, pagination, and audit history.
 - **Definition of done:** Schema diagram, migrations, API documentation, integration tests, and safe error handling.
 
-## 7. Machine Learning Study Project
+## 6. Machine Learning Study Project
 
 - **Area:** Data analysis and applied machine learning
 - **Proposed stack:** Python, Pandas, scikit-learn, Jupyter
@@ -61,7 +53,7 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 - **Planned capabilities:** A clearly sourced public dataset, exploratory analysis, a baseline model, evaluation metrics, and discussion of limitations.
 - **Definition of done:** Reproducible notebook or pipeline, documented data provenance, metrics, and no unsupported performance claims.
 
-## 8. Network Monitoring Utility
+## 7. Network Monitoring Utility
 
 - **Area:** Computer networks, Linux, observability
 - **Proposed stack:** Python
