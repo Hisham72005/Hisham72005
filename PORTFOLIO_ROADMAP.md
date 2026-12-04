@@ -1,6 +1,6 @@
 # Portfolio roadmap
 
-This roadmap tracks the projects I intend to build to develop broad Computer Science and Engineering skills for software engineering internships and entry-level roles.
+This roadmap tracks projects that demonstrate broad Computer Science and Engineering skills for software engineering internships and entry-level roles.
 
 **Status key:** Planned = not started · In progress = actively building · Complete = implemented, tested, documented, and reviewed.
 
@@ -14,22 +14,17 @@ This roadmap tracks the projects I intend to build to develop broad Computer Sci
 ## 2. Student Management System
 
 - **Area:** Full-stack engineering, authentication, relational databases
-- **Proposed stack:** React + TypeScript, Python + FastAPI, PostgreSQL
-- **Planned capabilities:**
-  - Student, instructor, and administrator roles
-  - Secure registration and sign-in
-  - Course and enrollment management
-  - Attendance and assessment records
-  - Input validation and server-side authorization
-  - REST API documentation
-  - Unit and integration tests
-  - Docker-based local development and CI
-- **Definition of done:** A working end-to-end app, documented schema and API, tested authorization boundaries, deployment instructions, and a demo.
+- **Stack:** React + TypeScript, Python + FastAPI, SQLAlchemy, PostgreSQL
+- **Status:** In progress — initial MVP implemented; backend tests and frontend production build pass in GitHub Actions.
+- **Implemented:** Registration, login, Argon2 password hashing, signed JWT access tokens, server-side role checks, student record CRUD, course catalog endpoints, Docker Compose setup, API documentation, and CI.
+- **Remaining:** Alembic migrations, enrollment, attendance, assessment/results, pagination, audit history, end-to-end browser tests, and deployment.
+- **Evidence:** [Repository](https://github.com/Hisham72005/StudentManagementSystem)
 
 ## 3. Data Structures & Algorithms Visualizer
 
 - **Area:** Algorithms, data structures, complexity analysis
 - **Proposed stack:** TypeScript and React
+- **Status:** Planned
 - **Planned capabilities:** Sorting, searching, stacks, queues, linked lists, trees, graph traversal, and complexity explanations.
 - **Definition of done:** Correct implementations, test cases, interactive visualizations, and complexity notes.
 
@@ -37,6 +32,7 @@ This roadmap tracks the projects I intend to build to develop broad Computer Sci
 
 - **Area:** Systems programming and operating systems
 - **Proposed stack:** C
+- **Status:** Planned
 - **Planned capabilities:** FCFS, SJF, Round Robin, priority scheduling, and memory-allocation demonstrations.
 - **Definition of done:** Reproducible sample inputs, expected outputs, tests, and explanations of trade-offs.
 
@@ -44,6 +40,7 @@ This roadmap tracks the projects I intend to build to develop broad Computer Sci
 
 - **Area:** Backend development, SQL, data modelling
 - **Proposed stack:** Python + FastAPI + PostgreSQL
+- **Status:** Planned
 - **Planned capabilities:** Products, categories, stock movements, validation, pagination, and audit history.
 - **Definition of done:** Schema diagram, migrations, API documentation, integration tests, and safe error handling.
 
@@ -51,6 +48,7 @@ This roadmap tracks the projects I intend to build to develop broad Computer Sci
 
 - **Area:** Data analysis and applied machine learning
 - **Proposed stack:** Python, Pandas, scikit-learn, Jupyter
+- **Status:** Planned
 - **Planned capabilities:** A clearly sourced public dataset, exploratory analysis, a baseline model, evaluation metrics, and discussion of limitations.
 - **Definition of done:** Reproducible notebook or pipeline, documented data provenance, metrics, and no unsupported performance claims.
 
@@ -58,6 +56,7 @@ This roadmap tracks the projects I intend to build to develop broad Computer Sci
 
 - **Area:** Computer networks, Linux, observability
 - **Proposed stack:** Python
+- **Status:** Planned
 - **Planned capabilities:** Reachability checks, latency summaries, structured logs, and configurable targets.
 - **Definition of done:** Safe defaults, timeouts, tests with mocked network calls, and clear usage documentation.
 
