@@ -1,5 +1,12 @@
 services:
   - type: web
+    name: hisham-portfolio
+    runtime: static
+    region: singapore
+    buildCommand: cd projects/DSA-Visualizer && npm install --no-audit --no-fund && npm test && npm run build -- --outDir ../../site/lab
+    staticPublishPath: site
+
+  - type: web
     name: hisham-inventory-api
     runtime: docker
     region: singapore
