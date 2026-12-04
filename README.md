@@ -64,7 +64,7 @@ A C11 command-line simulator for classic operating-systems CPU scheduling polici
 - Input validation, deterministic tie-breaking, and bounded simulation state
 - C assertion-based tests, strict compiler warnings, Makefile, and GitHub Actions CI
 
-**Status:** Initial implementation on a feature branch; automated CI verification and review are next.
+**Status:** Implemented; strict C11 build and tests pass in GitHub Actions. Pull request #3 is open for review.
 
 ## Technologies used in projects
 
