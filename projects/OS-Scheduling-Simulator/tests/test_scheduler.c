@@ -49,11 +49,13 @@ static void test_idle_cpu(void) {
 static void test_validation_and_order(void) {
     const Process p[] = {{30, 3, 2, 0}, {10, 0, 1, 0}, {20, 0, 2, 0}};
     const Process bad[] = {{1, 0, 0, 0}};
+    const Process duplicate_ids[] = {{5, 0, 2, 0}, {5, 1, 1, 0}};
     Schedule s;
     assert(run_scheduler(SCHEDULE_FCFS, p, 3, 0, &s) == 0);
     assert(s.metrics[0].pid == 30 && s.metrics[1].pid == 10 && s.metrics[2].pid == 20);
     assert(run_scheduler(SCHEDULE_FCFS, p, 0, 0, &s) == -1);
     assert(run_scheduler(SCHEDULE_FCFS, bad, 1, 0, &s) == -1);
+    assert(run_scheduler(SCHEDULE_FCFS, duplicate_ids, 2, 0, &s) == -1);
     assert(run_scheduler(SCHEDULE_ROUND_ROBIN, p, 3, 0, &s) == -1);
     assert(run_scheduler((SchedulingAlgorithm)99, p, 3, 1, &s) == -1);
     assert(run_scheduler(SCHEDULE_FCFS, NULL, 1, 0, &s) == -1);
