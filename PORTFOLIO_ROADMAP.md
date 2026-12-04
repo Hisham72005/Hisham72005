@@ -8,7 +8,7 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 
 - **Area:** Algorithms, data structures, complexity analysis, interactive frontend engineering
 - **Stack:** React 18, TypeScript, Vite, CSS, Vitest
-- **Status:** Initial interactive v1 implemented; CI verification pending.
+- **Status:** Complete (v1) — all 25 unit tests and the production build pass in GitHub Actions.
 - **Implemented:** Bubble, Selection, Insertion, Merge, and Quick Sort; Linear and Binary Search; immutable algorithm step snapshots; playback controls; speed and array-size controls; operation counters; Big-O notes; responsive UI; unit tests; GitHub Actions workflow.
 - **Next improvements:** Stack, queue, linked-list, tree, and graph visualizations; BFS/DFS/Dijkstra; synchronized code panel; custom input; end-to-end browser tests.
 - **Evidence:** [Project folder](projects/DSA-Visualizer/) · [CI workflow](.github/workflows/dsa-visualizer.yml)
