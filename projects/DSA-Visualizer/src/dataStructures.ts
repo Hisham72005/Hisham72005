@@ -11,6 +11,7 @@ export type GraphStep = {
   visited: string[];
   frontier: string[];
   message: string;
+  codeLine?: number;
 };
 
 export const GRAPH_NODES = ["A", "B", "C", "D", "E", "F", "G"] as const;
@@ -79,6 +80,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
     visited: [],
     frontier: [start],
     message: `Start ${method} traversal at node ${start}.`,
+    codeLine: 0,
   }];
 
   if (method === "BFS") {
@@ -91,6 +93,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
         visited: [...visited],
         frontier: [...queue],
         message: `Visit node ${current}. Inspect its unvisited neighbours in alphabetical order.`,
+        codeLine: 3,
       });
       for (const neighbour of adjacency.get(current) ?? []) {
         if (visited.has(neighbour)) continue;
@@ -101,6 +104,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
           visited: [...visited],
           frontier: [...queue],
           message: `Discover ${neighbour} from ${current} and add it to the queue.`,
+          codeLine: 6,
         });
       }
     }
@@ -115,6 +119,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
         visited: [...visited],
         frontier: [...stack],
         message: `Pop and visit node ${current}. Add unvisited neighbours to the stack.`,
+        codeLine: 2,
       });
       const neighbours = (adjacency.get(current) ?? [])
         .filter((node) => !discovered.has(node))
@@ -129,6 +134,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
           visited: [...visited],
           frontier: [...stack],
           message: `Push ${neighbours.slice().reverse().join(", ")} so the next branch is explored depth-first.`,
+          codeLine: 5,
         });
       }
     }
@@ -139,6 +145,7 @@ export function createGraphTraversal(method: TraversalMethod, start = "A"): Grap
     visited: [...visited],
     frontier: [],
     message: `${method} complete. Visited ${visited.size} nodes.`,
+    codeLine: 0,
   });
   return steps;
 }
