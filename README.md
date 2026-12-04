@@ -31,7 +31,7 @@ An interactive algorithms lab built with React, TypeScript, Vite, and Vitest.
 - Unit tests for sorting/searching correctness and edge cases
 - GitHub Actions CI for tests and production build
 
-**Status:** Initial interactive v1 implemented; automated checks run through GitHub Actions.
+**Status:** Initial interactive v1 complete; all 25 unit tests and the production build pass in GitHub Actions.
 
 ### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
