@@ -1,0 +1,32 @@
+name: DSA Visualizer CI
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "projects/DSA-Visualizer/**"
+      - ".github/workflows/dsa-visualizer.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "projects/DSA-Visualizer/**"
+      - ".github/workflows/dsa-visualizer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/DSA-Visualizer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build

@@ -4,14 +4,23 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 
 **Status key:** Planned = not started · In progress = actively building · Complete = implemented, tested, documented, and reviewed.
 
-## 1. SemesterScore
+## 1. AlgoLab — DSA Visualizer
+
+- **Area:** Algorithms, data structures, complexity analysis, interactive frontend engineering
+- **Stack:** React 18, TypeScript, Vite, CSS, Vitest
+- **Status:** Complete (v1) — all 25 unit tests and the production build pass in GitHub Actions.
+- **Implemented:** Bubble, Selection, Insertion, Merge, and Quick Sort; Linear and Binary Search; immutable algorithm step snapshots; playback controls; speed and array-size controls; operation counters; Big-O notes; responsive UI; unit tests; GitHub Actions workflow.
+- **Next improvements:** Stack, queue, linked-list, tree, and graph visualizations; BFS/DFS/Dijkstra; synchronized code panel; custom input; end-to-end browser tests.
+- **Evidence:** [Project folder](projects/DSA-Visualizer/) · [CI workflow](.github/workflows/dsa-visualizer.yml)
+
+## 2. SemesterScore
 
 - **Area:** C programming, input validation, weighted calculations
 - **Stack:** C11, Make, GitHub Actions
 - **Status:** Complete as a documented starter project; future enhancements remain
 - **Evidence:** [Repository](https://github.com/Hisham72005/SemesterScore)
 
-## 2. Student Management System
+## 3. Student Management System
 
 - **Area:** Full-stack engineering, authentication, relational databases, academic workflows
 - **Stack:** React + TypeScript, Python + FastAPI, SQLAlchemy, PostgreSQL, Alembic, Docker
@@ -19,14 +28,6 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 - **Implemented:** Student registration and login, Argon2 password hashing, expiring JWT access tokens, server-side role checks, student directory, course catalog, enrollment and status management, attendance records, assessment results, student-owned academic views, migrations, Docker Compose, API and architecture documentation, Pytest, GitHub Actions, and a Render deployment blueprint.
 - **Still required before production:** Deploy to a hosting account, configure secrets and domain/CORS, complete a security/privacy review, and add operational monitoring, backups, rate limiting, session/token revocation, and browser end-to-end tests.
 - **Evidence:** [Repository](https://github.com/Hisham72005/StudentManagementSystem) · [CI checks](https://github.com/Hisham72005/StudentManagementSystem/actions) · [Deployment guide](https://github.com/Hisham72005/StudentManagementSystem/blob/main/DEPLOYMENT.md)
-
-## 3. Data Structures & Algorithms Visualizer
-
-- **Area:** Algorithms, data structures, complexity analysis
-- **Proposed stack:** TypeScript and React
-- **Status:** Planned
-- **Planned capabilities:** Sorting, searching, stacks, queues, linked lists, trees, graph traversal, and complexity explanations.
-- **Definition of done:** Correct implementations, test cases, interactive visualizations, and complexity notes.
 
 ## 4. Operating Systems Simulator
 
