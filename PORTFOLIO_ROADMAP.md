@@ -33,7 +33,7 @@ This roadmap tracks work intended to demonstrate broad Computer Science and Engi
 
 - **Area:** Operating systems, process scheduling, C programming, algorithm analysis
 - **Stack:** C11, Make, GCC/Clang, GitHub Actions
-- **Status:** In progress — initial implementation committed on a feature branch; CI verification and review pending.
+- **Status:** In progress — implementation complete and GitHub Actions build/tests pass; pull request #3 is open for review.
 - **Implemented:** FCFS, non-preemptive SJF, non-preemptive Priority, Round Robin, Gantt chart, idle CPU intervals, completion/waiting/turnaround/response metrics, deterministic tie-breaking, input validation, and assertion-based tests.
 - **Evidence:** [Project folder](projects/OS-Scheduling-Simulator/) · [CI workflow](.github/workflows/os-scheduling.yml)
 
