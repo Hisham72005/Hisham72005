@@ -1,6 +1,6 @@
 # Portfolio roadmap
 
-This roadmap tracks projects that demonstrate broad Computer Science and Engineering skills for software engineering internships and entry-level roles.
+This roadmap tracks work intended to demonstrate broad Computer Science and Engineering skills for software engineering internships and entry-level roles.
 
 **Status key:** Planned = not started · In progress = actively building · Complete = implemented, tested, documented, and reviewed.
 
@@ -13,12 +13,12 @@ This roadmap tracks projects that demonstrate broad Computer Science and Enginee
 
 ## 2. Student Management System
 
-- **Area:** Full-stack engineering, authentication, relational databases
-- **Stack:** React + TypeScript, Python + FastAPI, SQLAlchemy, PostgreSQL
-- **Status:** In progress — initial MVP implemented; backend tests and frontend production build pass in GitHub Actions.
-- **Implemented:** Registration, login, Argon2 password hashing, signed JWT access tokens, server-side role checks, student record CRUD, course catalog endpoints, Docker Compose setup, API documentation, and CI.
-- **Remaining:** Alembic migrations, enrollment, attendance, assessment/results, pagination, audit history, end-to-end browser tests, and deployment.
-- **Evidence:** [Repository](https://github.com/Hisham72005/StudentManagementSystem)
+- **Area:** Full-stack engineering, authentication, relational databases, academic workflows
+- **Stack:** React + TypeScript, Python + FastAPI, SQLAlchemy, PostgreSQL, Alembic, Docker
+- **Status:** Feature-complete academic MVP; automated backend and frontend CI checks pass.
+- **Implemented:** Student registration and login, Argon2 password hashing, expiring JWT access tokens, server-side role checks, student directory, course catalog, enrollment and status management, attendance records, assessment results, student-owned academic views, migrations, Docker Compose, API and architecture documentation, Pytest, GitHub Actions, and a Render deployment blueprint.
+- **Still required before production:** Deploy to a hosting account, configure secrets and domain/CORS, complete a security/privacy review, and add operational monitoring, backups, rate limiting, session/token revocation, and browser end-to-end tests.
+- **Evidence:** [Repository](https://github.com/Hisham72005/StudentManagementSystem) · [CI checks](https://github.com/Hisham72005/StudentManagementSystem/actions) · [Deployment guide](https://github.com/Hisham72005/StudentManagementSystem/blob/main/DEPLOYMENT.md)
 
 ## 3. Data Structures & Algorithms Visualizer
 
@@ -67,7 +67,7 @@ This roadmap tracks projects that demonstrate broad Computer Science and Enginee
 - Automated tests for core behavior
 - CI for build, lint, and test checks where applicable
 - Architecture or design notes for non-trivial systems
-- No committed credentials, tokens, or personal secrets
+- No committed credentials, tokens, database dumps, or personal secrets
 - Screenshots or a demo only when they represent working functionality
 
 ## Internship preparation
@@ -79,3 +79,4 @@ Alongside projects:
 - Learn Git branching, code review, debugging, and testing workflows.
 - Prepare concise explanations of design decisions and trade-offs.
 - Keep project claims aligned with what the code actually does.
+- Tailor a resume to each role and include links to working, documented projects.
