@@ -1,0 +1,43 @@
+name: Machine Learning Study CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+    paths:
+      - "projects/ML-Wine-Classification/**"
+      - ".github/workflows/ml-study.yml"
+  pull_request:
+    paths:
+      - "projects/ML-Wine-Classification/**"
+      - ".github/workflows/ml-study.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/ML-Wine-Classification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: projects/ML-Wine-Classification/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check src tests
+      - name: Run tests
+        env:
+          PYTHONPATH: src
+        run: pytest
+      - name: Run reproducible experiment
+        env:
+          PYTHONPATH: src
+        run: python -m ml_study --seed 42 --output ci-output
+      - name: Verify output artifacts
+        run: test -s ci-output/metrics.json && test -s ci-output/predictions.csv && test -s ci-output/confusion_matrix.csv
