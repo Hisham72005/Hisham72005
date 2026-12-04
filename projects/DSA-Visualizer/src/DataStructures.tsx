@@ -11,17 +11,44 @@ import {
   type TraversalMethod,
   type TreeNode,
 } from "./dataStructures";
+import {
+  avlBalance,
+  avlInorder,
+  avlSearchPath,
+  insertAvl,
+  insertRedBlack,
+  redBlackInorder,
+  redBlackSearchPath,
+  type AvlNode,
+  type RedBlackNode,
+} from "./advancedAlgorithms";
+import { createPathfindingSteps, WEIGHTED_GRAPH_EDGES, type PathfindingMethod } from "./advancedAlgorithms";
 import "./data-structures.css";
 
-type StructureMode = "stack" | "queue" | "linked-list" | "bst" | "graph";
+type StructureMode = "stack" | "queue" | "linked-list" | "bst" | "avl" | "red-black" | "graph";
+type GraphMethod = TraversalMethod | PathfindingMethod;
+type VisualGraphStep = GraphStep & {
+  codeLine?: number;
+  distances?: Record<string, number>;
+  path?: string[];
+};
 
 const MODES: { id: StructureMode; label: string; symbol: string }[] = [
   { id: "stack", label: "Stack", symbol: "▤" },
   { id: "queue", label: "Queue", symbol: "⇥" },
   { id: "linked-list", label: "Linked List", symbol: "↗" },
   { id: "bst", label: "BST", symbol: "⑂" },
+  { id: "avl", label: "AVL Tree", symbol: "△" },
+  { id: "red-black", label: "Red-Black", symbol: "◉" },
   { id: "graph", label: "Graph", symbol: "⌘" },
 ];
+
+const GRAPH_PSEUDOCODE: Record<GraphMethod, string[]> = {
+  BFS: ["queue ← [start]", "mark start as discovered", "while queue is not empty:", "  node ← dequeue(queue)", "  for each neighbor of node:", "    if neighbor is undiscovered:", "      mark discovered; enqueue"],
+  DFS: ["stack ← [start]", "while stack is not empty:", "  node ← pop(stack)", "  if node is undiscovered:", "    mark node visited", "    push unvisited neighbors"],
+  Dijkstra: ["dist[start] ← 0", "while frontier is not empty:", "  u ← frontier node with min dist", "  if u = goal: stop", "  mark u visited", "  for each weighted neighbor v:", "    relax dist[v]; save predecessor[v]"],
+  "A*": ["g[start] ← 0; f[start] ← h(start)", "while frontier is not empty:", "  u ← frontier node with min f=g+h", "  if u = goal: stop", "  mark u visited", "  for each neighbor v:", "    g[v] ← g[u] + cost(u,v)", "    f[v] ← g[v] + h(v)", "    save predecessor[v]"],
+};
 
 function TreeView({ node, path, found }: { node: TreeNode | null; path: number[]; found: boolean }) {
   if (!node) return <span className="ds-tree-empty" aria-hidden="true" />;
@@ -40,6 +67,44 @@ function TreeView({ node, path, found }: { node: TreeNode | null; path: number[]
   );
 }
 
+function AvlTreeView({ node, path, found }: { node: AvlNode | null; path: number[]; found: boolean }) {
+  if (!node) return <span className="ds-tree-empty" aria-hidden="true" />;
+  const inPath = path.includes(node.value);
+  const isFound = found && path[path.length - 1] === node.value;
+  return (
+    <div className="ds-tree-node-wrap">
+      <div className={`ds-tree-node avl ${isFound ? "found" : inPath ? "visited" : ""}`}>
+        <strong>{node.value}</strong><small>BF {avlBalance(node)}</small>
+      </div>
+      {(node.left || node.right) && (
+        <div className="ds-tree-children">
+          <AvlTreeView node={node.left} path={path} found={found} />
+          <AvlTreeView node={node.right} path={path} found={found} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RedBlackTreeView({ node, path, found }: { node: RedBlackNode | null; path: number[]; found: boolean }) {
+  if (!node) return <span className="ds-tree-empty" aria-hidden="true" />;
+  const inPath = path.includes(node.value);
+  const isFound = found && path[path.length - 1] === node.value;
+  return (
+    <div className="ds-tree-node-wrap">
+      <div className={`ds-tree-node rb ${node.color} ${isFound ? "found" : inPath ? "visited" : ""}`}>
+        <strong>{node.value}</strong><small>{node.color === "red" ? "RED" : "BLACK"}</small>
+      </div>
+      {(node.left || node.right) && (
+        <div className="ds-tree-children">
+          <RedBlackTreeView node={node.left} path={path} found={found} />
+          <RedBlackTreeView node={node.right} path={path} found={found} />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function DataStructures() {
   const [mode, setMode] = useState<StructureMode>("stack");
   const [input, setInput] = useState("42");
@@ -49,11 +114,19 @@ export default function DataStructures() {
   const [tree, setTree] = useState<TreeNode | null>(() =>
     [40, 20, 60, 10, 30, 50, 70].reduce<TreeNode | null>((root, value) => insertBst(root, value), null),
   );
+  const [avlTree, setAvlTree] = useState<AvlNode | null>(() =>
+    [40, 20, 60, 10, 30, 50, 70].reduce<AvlNode | null>((root, value) => insertAvl(root, value), null),
+  );
+  const [redBlackTree, setRedBlackTree] = useState<RedBlackNode | null>(() =>
+    [40, 20, 60, 10, 30, 50, 70].reduce<RedBlackNode | null>((root, value) => insertRedBlack(root, value), null),
+  );
   const [treePath, setTreePath] = useState<number[]>([]);
   const [treeFound, setTreeFound] = useState(false);
   const [message, setMessage] = useState("Choose an operation to explore how this data structure behaves.");
-  const [graphMethod, setGraphMethod] = useState<TraversalMethod>("BFS");
-  const [graphSteps, setGraphSteps] = useState<GraphStep[]>([]);
+  const [graphMethod, setGraphMethod] = useState<GraphMethod>("BFS");
+  const [startNode, setStartNode] = useState("A");
+  const [goalNode, setGoalNode] = useState("G");
+  const [graphSteps, setGraphSteps] = useState<VisualGraphStep[]>([]);
   const [graphIndex, setGraphIndex] = useState(0);
   const [graphPlaying, setGraphPlaying] = useState(false);
 
@@ -115,15 +188,29 @@ export default function DataStructures() {
   }
   function insertTree() {
     if (!validInput) return;
-    const exists = inorderTraversal(tree).includes(numericValue);
-    setTree((root) => insertBst(root, numericValue));
+    if (mode === "bst") {
+      const exists = inorderTraversal(tree).includes(numericValue);
+      setTree((root) => insertBst(root, numericValue));
+      record(exists ? `${numericValue} already exists. Duplicate keys are ignored.` : `Insert ${numericValue} into the binary search tree.`);
+    } else if (mode === "avl") {
+      const exists = avlInorder(avlTree).includes(numericValue);
+      setAvlTree((root) => insertAvl(root, numericValue));
+      record(exists ? `${numericValue} already exists. Duplicate keys are ignored.` : `Insert ${numericValue}; AVL rotations restore a balance factor of −1, 0, or 1.`);
+    } else if (mode === "red-black") {
+      const exists = redBlackInorder(redBlackTree).includes(numericValue);
+      setRedBlackTree((root) => insertRedBlack(root, numericValue));
+      record(exists ? `${numericValue} already exists. Duplicate keys are ignored.` : `Insert ${numericValue}; recoloring and rotations preserve red-black properties.`);
+    }
     setTreePath([]);
     setTreeFound(false);
-    record(exists ? `${numericValue} already exists. Duplicate keys are ignored.` : `Insert ${numericValue} by comparing from the root until an empty child is found.`);
   }
   function searchTree() {
     if (!validInput) return;
-    const path = bstSearchPath(tree, numericValue);
+    const path = mode === "bst"
+      ? bstSearchPath(tree, numericValue)
+      : mode === "avl"
+        ? avlSearchPath(avlTree, numericValue)
+        : redBlackSearchPath(redBlackTree, numericValue);
     const found = path[path.length - 1] === numericValue;
     setTreePath(path);
     setTreeFound(found);
@@ -131,14 +218,24 @@ export default function DataStructures() {
       ? `Found ${numericValue}. The highlighted path shows each comparison from the root.`
       : path.length ? `${numericValue} is not in the tree. The highlighted path shows where the search stopped.` : "The tree is empty.");
   }
-  function runGraph(method: TraversalMethod) {
+  function clearTree() {
+    if (mode === "bst") setTree(null);
+    if (mode === "avl") setAvlTree(null);
+    if (mode === "red-black") setRedBlackTree(null);
+    setTreePath([]);
+    setTreeFound(false);
+    record(`${mode === "bst" ? "Binary search" : mode === "avl" ? "AVL" : "Red-Black"} tree cleared.`);
+  }
+  function runGraph(method: GraphMethod) {
     setGraphPlaying(false);
-    const next = createGraphTraversal(method);
+    const next: VisualGraphStep[] = method === "BFS" || method === "DFS"
+      ? createGraphTraversal(method, startNode)
+      : createPathfindingSteps(method, startNode, goalNode);
     setGraphMethod(method);
     setGraphSteps(next);
     setGraphIndex(0);
     setGraphPlaying(true);
-    record(`${method} traversal started at node A. Watch the frontier and visited nodes change.`);
+    record(`${method} started at ${startNode}${method === "BFS" || method === "DFS" ? "" : ` with goal ${goalNode}`}.`);
   }
   function resetGraph() {
     setGraphPlaying(false);
@@ -180,15 +277,27 @@ export default function DataStructures() {
             {mode === "stack" && <div className="ds-action-grid"><button onClick={pushStack} disabled={!validInput}>＋ Push</button><button onClick={popStack} disabled={!stack.length}>− Pop</button></div>}
             {mode === "queue" && <div className="ds-action-grid"><button onClick={enqueue} disabled={!validInput}>＋ Enqueue</button><button onClick={dequeue} disabled={!queue.length}>− Dequeue</button></div>}
             {mode === "linked-list" && <div className="ds-action-stack"><button onClick={() => addList("head")} disabled={!validInput}>Insert at head</button><button onClick={() => addList("tail")} disabled={!validInput}>Insert at tail</button><button onClick={deleteList} disabled={!validInput}>Delete value</button><button onClick={searchList} disabled={!validInput}>Search value</button></div>}
-            {mode === "bst" && <div className="ds-action-stack"><button onClick={insertTree} disabled={!validInput}>＋ Insert node</button><button onClick={searchTree} disabled={!validInput}>⌕ Search node</button><button onClick={() => { setTree(null); setTreePath([]); setTreeFound(false); record("Binary search tree cleared."); }}>Clear tree</button></div>}
+            {(mode === "bst" || mode === "avl" || mode === "red-black") && <div className="ds-action-stack"><button onClick={insertTree} disabled={!validInput}>＋ Insert node</button><button onClick={searchTree} disabled={!validInput}>⌕ Search node</button><button onClick={clearTree}>Clear tree</button></div>}
             {mode === "graph" && (
               <>
                 <label htmlFor="ds-method">TRAVERSAL</label>
-                <select id="ds-method" value={graphMethod} onChange={(event) => { setGraphPlaying(false); setGraphSteps([]); setGraphIndex(0); setGraphMethod(event.target.value as TraversalMethod); }}>
+                <select id="ds-method" value={graphMethod} onChange={(event) => { setGraphPlaying(false); setGraphSteps([]); setGraphIndex(0); setGraphMethod(event.target.value as GraphMethod); }}>
                   <option value="BFS">Breadth-first search (BFS)</option>
                   <option value="DFS">Depth-first search (DFS)</option>
+                  <option value="Dijkstra">Dijkstra shortest path</option>
+                  <option value="A*">A* pathfinding</option>
                 </select>
-                <div className="ds-action-stack"><button onClick={() => runGraph(graphMethod)}>▶ Run {graphMethod}</button><button onClick={() => runGraph(graphMethod === "BFS" ? "DFS" : "BFS")}>Switch to {graphMethod === "BFS" ? "DFS" : "BFS"}</button><button onClick={resetGraph}>Reset traversal</button></div>
+                <div className="ds-graph-endpoints">
+                  <label htmlFor="ds-start">START</label>
+                  <select id="ds-start" value={startNode} onChange={(event) => { setStartNode(event.target.value); setGraphSteps([]); setGraphPlaying(false); }}>
+                    {GRAPH_NODES.map((node) => <option key={node} value={node}>{node}</option>)}
+                  </select>
+                  <label htmlFor="ds-goal">GOAL</label>
+                  <select id="ds-goal" value={goalNode} onChange={(event) => { setGoalNode(event.target.value); setGraphSteps([]); setGraphPlaying(false); }}>
+                    {GRAPH_NODES.map((node) => <option key={node} value={node}>{node}</option>)}
+                  </select>
+                </div>
+                <div className="ds-action-stack"><button onClick={() => runGraph(graphMethod)}>▶ Run {graphMethod}</button><button onClick={() => runGraph(graphMethod === "BFS" ? "DFS" : graphMethod === "DFS" ? "Dijkstra" : graphMethod === "Dijkstra" ? "A*" : "BFS")}>Try next algorithm</button><button onClick={resetGraph}>Reset traversal</button></div>
                 <div className="ds-playback">
                   <button onClick={() => { setGraphPlaying(false); setGraphIndex((index) => Math.max(0, index - 1)); }} disabled={!graphSteps.length || graphIndex === 0}>← Back</button>
                   <button onClick={() => setGraphPlaying((playing) => !playing)} disabled={!graphSteps.length || graphIndex === graphSteps.length - 1}>{graphPlaying ? "Pause" : "Play"}</button>
@@ -196,7 +305,7 @@ export default function DataStructures() {
                 </div>
               </>
             )}
-            <div className="ds-rule"><strong>{mode === "stack" ? "LIFO" : mode === "queue" ? "FIFO" : mode === "linked-list" ? "Sequential links" : mode === "bst" ? "Left < Root < Right" : "Explore by layers or depth"}</strong><span>{mode === "stack" ? "Last In, First Out" : mode === "queue" ? "First In, First Out" : mode === "linked-list" ? "Each node points to the next node" : mode === "bst" ? "Each subtree preserves the search order" : "BFS uses a queue; DFS uses a stack"}</span></div>
+            <div className="ds-rule"><strong>{mode === "stack" ? "LIFO" : mode === "queue" ? "FIFO" : mode === "linked-list" ? "Sequential links" : mode === "bst" ? "Left < Root < Right" : mode === "avl" ? "Balance factor ∈ {−1, 0, 1}" : mode === "red-black" ? "Root black · no red-red edge" : "Explore by layers, depth, or cost"}</strong><span>{mode === "stack" ? "Last In, First Out" : mode === "queue" ? "First In, First Out" : mode === "linked-list" ? "Each node points to the next node" : mode === "bst" ? "Each subtree preserves the search order" : mode === "avl" ? "Height-balanced BST with single and double rotations" : mode === "red-black" ? "Left-leaning red-black tree with recoloring and rotations" : "BFS/DFS traverse; Dijkstra/A* find weighted paths"}</span></div>
           </div>
 
           <div className="ds-visual">
@@ -230,26 +339,52 @@ export default function DataStructures() {
                 <div className="ds-structure-caption">BINARY SEARCH TREE · INORDER: [{inorderTraversal(tree).join(", ")}]</div>
               </div>
             )}
+            {mode === "avl" && (
+              <div className="ds-tree-view">
+                {avlTree ? <AvlTreeView node={avlTree} path={treePath} found={treeFound} /> : <div className="ds-empty">AVL tree is empty. Insert a value to create the root.</div>}
+                <div className="ds-structure-caption">AVL TREE · BALANCE FACTOR SHOWN ON EACH NODE · INORDER: [{avlInorder(avlTree).join(", ")}]</div>
+              </div>
+            )}
+            {mode === "red-black" && (
+              <div className="ds-tree-view">
+                {redBlackTree ? <RedBlackTreeView node={redBlackTree} path={treePath} found={treeFound} /> : <div className="ds-empty">Red-Black tree is empty. Insert a value to create the root.</div>}
+                <div className="ds-structure-caption">RED-BLACK TREE · NODE COLORS SHOWN · INORDER: [{redBlackInorder(redBlackTree).join(", ")}]</div>
+              </div>
+            )}
             {mode === "graph" && (
               <div className="ds-graph-view">
-                <svg viewBox="0 0 500 270" role="img" aria-label="Undirected graph with seven nodes and eight edges">
+                <svg viewBox="0 0 500 300" role="img" aria-label="Weighted undirected graph with seven nodes">
                   {GRAPH_EDGES.map(([from, to]) => {
                     const a = GRAPH_POSITIONS[from], b = GRAPH_POSITIONS[to];
-                    return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={graphStep?.visited.includes(from) && graphStep.visited.includes(to) ? "ds-edge visited" : "ds-edge"} />;
+                    const onPath = graphStep?.path?.some((node, index, path) => index < path.length - 1 && ((node === from && path[index + 1] === to) || (node === to && path[index + 1] === from))) ?? false;
+                    const weight = WEIGHTED_GRAPH_EDGES.find(([x, y]) => (x === from && y === to) || (x === to && y === from))?.[2] ?? 1;
+                    return <g key={`${from}-${to}`}>
+                      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={`ds-edge ${graphStep?.visited.includes(from) && graphStep.visited.includes(to) ? "visited" : ""} ${onPath ? "path" : ""}`} />
+                      <text className="ds-edge-weight" x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 7}>{weight}</text>
+                    </g>;
                   })}
                   {GRAPH_NODES.map((node) => {
                     const point = GRAPH_POSITIONS[node];
                     const visited = graphStep?.visited.includes(node) ?? false;
                     const current = graphStep?.current === node;
                     const queued = graphStep?.frontier.includes(node) ?? false;
-                    return <g key={node} transform={`translate(${point.x} ${point.y})`} className={`ds-graph-node ${current ? "current" : visited ? "visited" : queued ? "frontier" : ""}`}>
+                    const onPath = graphStep?.path?.includes(node) ?? false;
+                    const distance = graphStep?.distances?.[node];
+                    return <g key={node} transform={`translate(${point.x} ${point.y})`} className={`ds-graph-node ${current ? "current" : visited ? "visited" : queued ? "frontier" : ""} ${onPath ? "path" : ""} ${node === startNode ? "start" : ""} ${node === goalNode ? "goal" : ""}`}>
                       <circle r="22" /><text textAnchor="middle" dy="5">{node}</text>
+                      {distance !== undefined && <text className="ds-node-distance" textAnchor="middle" dy="39">{Number.isFinite(distance) ? `g=${distance}` : "g=∞"}</text>}
                     </g>;
                   })}
                 </svg>
-                <div className="ds-graph-legend"><span><i className="node-legend current" />Current</span><span><i className="node-legend visited" />Visited</span><span><i className="node-legend frontier" />Frontier</span></div>
-                <div className="ds-graph-state"><span>VISITED: {graphStep?.visited.join(" → ") || "—"}</span><span>FRONTIER: {graphStep?.frontier.join(" · ") || "—"}</span></div>
+                <div className="ds-graph-legend"><span><i className="node-legend current" />Current</span><span><i className="node-legend visited" />Visited</span><span><i className="node-legend frontier" />Frontier</span><span><i className="node-legend path" />Path</span></div>
+                <div className="ds-graph-state"><span>VISITED: {graphStep?.visited.join(" → ") || "—"}</span><span>FRONTIER: {graphStep?.frontier.join(" · ") || "—"}</span><span>PATH: {graphStep?.path?.join(" → ") || "—"}</span></div>
                 {graphSteps.length > 0 && <div className="ds-graph-progress">STEP {graphIndex + 1} / {graphSteps.length}</div>}
+                <div className="ds-code-panel">
+                  <div className="ds-code-heading"><span>LIVE PSEUDOCODE</span><span>{graphMethod} · STEP TRACE</span></div>
+                  <ol>
+                    {GRAPH_PSEUDOCODE[graphMethod].map((line, index) => <li key={`${graphMethod}-${index}`} className={graphStep?.codeLine === index ? "active" : ""}><code>{line}</code></li>)}
+                  </ol>
+                </div>
               </div>
             )}
             <div className="ds-message" aria-live="polite">{graphStep?.message && mode === "graph" ? graphStep.message : message}</div>
