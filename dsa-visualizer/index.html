@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive visualizer for sorting and searching algorithms, built with JavaScript.">
+  <meta name="theme-color" content="#101827">
+  <title>DSA Lab — Algorithm Visualizer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon">∑</span><span>DSA<span class="brand-light">LAB</span></span></a>
+    <span class="top-note">ALGORITHMS · VISUAL LEARNING</span>
+    <a class="github-link" href="https://github.com/Hisham72005" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">COMPUTER SCIENCE / INTERACTIVE PLAYGROUND</p>
+      <h1>See how algorithms <span>think.</span></h1>
+      <p class="lead">Explore sorting and searching one operation at a time. Change the input, step through comparisons, and connect the animation to Big-O complexity.</p>
+    </section>
+    <section class="workspace">
+      <div class="toolbar">
+        <label class="control">Algorithm
+          <select id="algorithm">
+            <optgroup label="Sorting">
+              <option value="bubble">Bubble sort</option>
+              <option value="selection">Selection sort</option>
+              <option value="insertion">Insertion sort</option>
+              <option value="merge">Merge sort</option>
+              <option value="quick">Quick sort</option>
+            </optgroup>
+            <optgroup label="Searching">
+              <option value="linear">Linear search</option>
+              <option value="binary">Binary search (sorted input)</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="control">Array size <output id="size-value">28</output>
+          <input id="size" type="range" min="8" max="64" value="28">
+        </label>
+        <button class="button secondary" id="randomize">↻ New array</button>
+      </div>
+      <div class="chart-head">
+        <div><span class="eyebrow">ARRAY VISUALIZATION</span><span class="chart-caption" id="chart-caption">28 values · unsorted</span></div>
+        <div class="legend"><span><i class="dot default"></i>Value</span><span><i class="dot active"></i>Comparing</span><span><i class="dot sorted"></i>Sorted / found</span></div>
+      </div>
+      <div id="bars" class="bars" role="img" aria-label="Array values represented as vertical bars"></div>
+      <div class="controls-row">
+        <div class="play-controls">
+          <button class="button primary" id="play">▶ Play</button>
+          <button class="button secondary" id="step">Step →</button>
+          <button class="button secondary" id="reset">Reset</button>
+        </div>
+        <label class="speed">Speed <input id="speed" type="range" min="1" max="10" value="6"><output id="speed-value">6</output></label>
+        <div class="counter" id="counter">0 operations</div>
+      </div>
+      <div class="status" id="status" aria-live="polite">Choose an algorithm, then press Play or Step.</div>
+    </section>
+    <section class="details-grid">
+      <article class="info-card">
+        <p class="eyebrow">ALGORITHM NOTES</p><h2 id="algo-title">Bubble sort</h2>
+        <p id="algo-description">Repeatedly compare adjacent values and swap them when they are in the wrong order. Each pass moves the largest remaining value to the end.</p>
+        <div class="complexities">
+          <div><span>Best</span><strong id="best">O(n)</strong></div>
+          <div><span>Average</span><strong id="average">O(n²)</strong></div>
+          <div><span>Worst</span><strong id="worst">O(n²)</strong></div>
+          <div><span>Space</span><strong id="space">O(1)</strong></div>
+        </div>
+      </article>
+      <article class="info-card search-card">
+        <p class="eyebrow">SEARCH TARGET</p><h2>Find a value</h2>
+        <p>Searching algorithms use the target below. Binary search automatically sorts the array first.</p>
+        <div class="search-controls"><input id="target" type="number" min="1" max="100" value="42" aria-label="Search target"><button class="button secondary" id="search">Find target</button></div>
+        <p class="search-result" id="search-result">Ready to search.</p>
+      </article>
+    </section>
+    <footer>Built for learning · Hisham · Daffodil International University · CSE</footer>
+  </main>
+</body>
+</html>
