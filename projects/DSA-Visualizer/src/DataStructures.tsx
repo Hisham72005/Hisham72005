@@ -258,7 +258,7 @@ export default function DataStructures() {
       <div className="ds-workbench">
         <div className="ds-tabs" role="tablist" aria-label="Choose a data structure">
           {MODES.map((item) => (
-            <button key={item.id} role="tab" aria-selected={mode === item.id} className={mode === item.id ? "ds-tab active" : "ds-tab"} onClick={() => { setMode(item.id); setGraphPlaying(false); setMessage(`Opened the ${item.label} playground.`); }}>
+            <button key={item.id} role="tab" aria-selected={mode === item.id} className={mode === item.id ? "ds-tab active" : "ds-tab"} onClick={() => { setMode(item.id); setGraphPlaying(false); setGraphSteps([]); setGraphIndex(0); setTreePath([]); setTreeFound(false); setMessage(`Opened the ${item.label} playground.`); }}>
               <span>{item.symbol}</span>{item.label}
             </button>
           ))}
