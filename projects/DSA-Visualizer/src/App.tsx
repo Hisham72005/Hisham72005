@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import DataStructures from "./DataStructures";
 import {
   createSearchSteps,
   createSortSteps,
@@ -142,6 +143,7 @@ export default function App() {
         </a>
         <nav className="top-links" aria-label="Main navigation">
           <a className="nav-active" href="#visualizer">Visualizer</a>
+          <a href="#data-structures">Data structures</a>
           <a href="#complexity">Complexity</a>
           <a href="#about">About</a>
         </nav>
@@ -156,7 +158,7 @@ export default function App() {
             <div className="eyebrow"><span className="eyebrow-dot" /> INTERACTIVE COMPUTER SCIENCE LAB</div>
             <h1>See how algorithms<br /><em>think.</em></h1>
             <p>Explore the logic behind classic algorithms. Step through every comparison, watch values move, and understand the trade-offs behind the code.</p>
-            <div className="hero-tags"><span>01 / SORTING</span><span>02 / SEARCHING</span><span>03 / COMPLEXITY</span></div>
+            <div className="hero-tags"><span>01 / SORTING</span><span>02 / SEARCHING</span><span>03 / DATA STRUCTURES</span><span>04 / COMPLEXITY</span></div>
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
@@ -264,6 +266,8 @@ export default function App() {
             </article>
           </div>
         </section>
+
+        <DataStructures />
 
         <section className="complexity-section" id="complexity">
           <div className="section-heading">
