@@ -23,15 +23,16 @@ I enjoy turning computer-science concepts into practical software. I am building
 
 An interactive algorithms lab built with React, TypeScript, Vite, and Vitest.
 
-- Five sorting algorithms: Bubble, Selection, Insertion, Merge, and Quick Sort
-- Linear and Binary Search visualizations
-- Step-by-step playback with play, pause, previous, next, reset, and speed controls
-- Live comparison, swap, and write counters
-- Big-O complexity explanations and algorithm notes
-- Unit tests for sorting/searching correctness and edge cases
-- GitHub Actions CI for tests and production build
+- Five sorting algorithms and Linear/Binary Search
+- Step-by-step playback with previous/next, play/pause, and speed controls
+- Stack (push/pop), Queue (enqueue/dequeue), and Singly Linked List (insert/search/delete)
+- Binary Search Tree insertion, search-path highlighting, and inorder traversal
+- Animated graph traversal with BFS and DFS, including visited/frontier state
+- Live comparison, swap, and write counters plus Big-O explanations
+- Vitest coverage for algorithms, BST operations, and graph traversal
+- GitHub Actions CI for tests and the TypeScript/Vite production build
 
-**Status:** Initial interactive v1 complete; all 25 unit tests and the production build pass in GitHub Actions.
+**Status:** v2 data-structure modules implemented on a feature branch; CI verification and review are next.
 
 ### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
