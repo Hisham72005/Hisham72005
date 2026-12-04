@@ -1,11 +1,12 @@
 # AlgoLab — Data Structures & Algorithms Visualizer
 
-An interactive learning lab for exploring classic sorting and searching algorithms through animated, step-by-step execution.
+An interactive learning lab for exploring classic algorithms and core data structures through animated, step-by-step execution.
 
 **Stack:** React 18 · TypeScript · Vite · CSS · Vitest
 
 ## Features
 
+### Algorithms
 - **Five sorting algorithms:** Bubble, Selection, Insertion, Merge, and Quick Sort.
 - **Two searching algorithms:** Linear Search and Binary Search.
 - Step-by-step playback with play, pause, previous, next, reset, and replay controls.
@@ -13,8 +14,19 @@ An interactive learning lab for exploring classic sorting and searching algorith
 - Random array generation and configurable search target.
 - Live operation counters for comparisons, swaps, and writes.
 - Big-O complexity notes, stability information, and algorithm explanations.
-- Responsive interface and reduced-motion support.
-- Unit tests for correctness, duplicates, empty arrays, sorted inputs, and search results.
+
+### Data structures
+- **Stack:** push and pop with Last In, First Out (LIFO) behavior.
+- **Queue:** enqueue and dequeue with First In, First Out (FIFO) behavior.
+- **Singly linked list:** insert at head or tail, search, and delete by value.
+- **Binary Search Tree:** insert, search-path highlighting, and inorder traversal; duplicate keys are ignored.
+- **Graph traversal:** animated Breadth-First Search (BFS) and Depth-First Search (DFS), with current node, visited nodes, and frontier/stack state.
+
+### Engineering quality
+- Responsive dark interface and reduced-motion support.
+- Algorithm and data-structure logic separated from the React UI.
+- Vitest coverage for sorting/searching, BST operations, and graph traversal.
+- GitHub Actions CI runs tests and the TypeScript/Vite production build.
 
 ## Run locally
 
@@ -51,17 +63,26 @@ The binary-search visualizer sorts a copy of the input before searching. Its dis
 
 Quick Sort uses a last-element pivot with Lomuto partitioning. The displayed O(log n) auxiliary space is the average recursion-stack depth; worst-case stack space is O(n).
 
+## Data-structure behavior and complexity
+
+| Structure / operation | Time complexity | Notes |
+|---|---:|---|
+| Stack push / pop | O(1) | Array-backed demonstration |
+| Queue enqueue / dequeue | O(1) | Array-backed demonstration; dequeue copies the remaining JS array |
+| Linked list insert at head | O(1) | Singly linked-list concept |
+| Linked list insert at tail | O(n) | Traverses to the end |
+| Linked list search / delete | O(n) | Linear traversal |
+| BST insert / search | O(h) | h is tree height; O(log n) average, O(n) worst case |
+| BST inorder traversal | O(n) | Visits every node in sorted order |
+| BFS / DFS | O(V + E) | Adjacency-list traversal |
+
+The stack, queue, and linked-list panels use arrays as a concise visual state model; the linked-list panel demonstrates pointer order conceptually rather than allocating JavaScript node objects. The BST is represented by actual recursive nodes. The graph is a fixed, undirected teaching graph with deterministic alphabetical neighbor ordering.
+
 ## How the visualizer works
 
-The algorithm layer is deliberately separate from React. Each algorithm produces a sequence of immutable snapshots containing:
+The sorting/searching algorithm layer and the data-structure operations are separated from React. Algorithms produce immutable snapshots containing the current values, active/comparing nodes, explanation text, and operation metrics. The React interface plays those snapshots at a user-controlled interval.
 
-- The array state at that moment
-- Active and comparing indices
-- Sorted indices or the current pivot
-- A plain-language explanation
-- Cumulative comparison, swap, and write counters
-
-The React interface plays these snapshots at a user-controlled interval. This makes the algorithms independently testable and keeps animation concerns out of the algorithm implementations.
+Graph traversals produce ordered snapshots containing the current node, visited sequence, and frontier. This makes traversal behavior deterministic and unit-testable independently of the animation.
 
 ## Project structure
 
@@ -70,11 +91,14 @@ DSA-Visualizer/
 ├── index.html
 ├── package.json
 ├── vite.config.ts
-├── tsconfig*.json
 └── src/
     ├── algorithms.ts
     ├── algorithms.test.ts
+    ├── dataStructures.ts
+    ├── dataStructures.test.ts
     ├── App.tsx
+    ├── DataStructures.tsx
+    ├── data-structures.css
     ├── main.tsx
     └── styles.css
 ```
@@ -85,18 +109,23 @@ DSA-Visualizer/
 - Understand divide-and-conquer through Merge Sort and Quick Sort.
 - Observe the difference between comparisons, swaps, and writes.
 - See why Binary Search requires sorted input.
-- Connect a pure algorithm implementation to a reusable UI.
+- Understand LIFO and FIFO behavior.
+- Trace pointer-style linked-list operations.
+- Understand BST ordering and inorder traversal.
+- Compare BFS queue-based exploration with DFS stack-based exploration.
+- Connect pure TypeScript logic to a reusable React interface.
 
 ## Limitations and next steps
 
 This is a teaching visualizer, not a benchmark tool. Animation timers, browser rendering, and snapshot creation add overhead, so the counters describe algorithm operations rather than real CPU time.
 
 Potential extensions:
-- Stack, queue, linked-list, tree, and graph visualizations.
-- BFS, DFS, Dijkstra, and A* pathfinding.
-- Code panel with synchronized line highlighting.
+- BST deletion and AVL/Red-Black tree balancing.
+- Custom graph editor and weighted graphs.
+- Dijkstra and A* pathfinding.
+- Synchronized pseudocode/source highlighting.
 - Custom array input and deterministic random seeds.
-- Accessibility improvements and browser end-to-end tests.
+- Browser end-to-end tests and keyboard-accessibility review.
 
 ## Author
 
