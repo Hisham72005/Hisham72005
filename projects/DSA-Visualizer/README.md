@@ -77,12 +77,11 @@ Quick Sort uses a last-element pivot with Lomuto partitioning. The displayed O(l
 | Linked list insert at tail | O(n) | Traverses to the end |
 | Linked list search / delete | O(n) | Linear traversal |
 | BST insert / search | O(h) | h is tree height; O(log n) average, O(n) worst case |
-| BST insert / search | O(h) | h is tree height; O(log n) average, O(n) worst case |
 | AVL insert / search | O(log n) | Height remains O(log n) after rotations |
 | Red-Black insert / search | O(log n) | Height remains O(log n) through recoloring and rotations |
 | BST / AVL / Red-Black inorder traversal | O(n) | Visits every node in sorted order |
 | BFS / DFS | O(V + E) | Adjacency-list traversal |
-| Dijkstra | O((V + E) log V) | Binary-heap bound; teaching implementation uses a sorted small frontier |
+| Dijkstra | O((V + E) log V) | Standard binary-heap bound; this demo uses a sorted frontier for clarity |
 | A* | Depends on heuristic | Uses an admissible Manhattan heuristic on the included weighted graph |
 
 The stack, queue, and linked-list panels use arrays as a concise visual state model; the linked-list panel demonstrates pointer order conceptually rather than allocating JavaScript node objects. The BST is represented by actual recursive nodes. The graph is a fixed, undirected weighted teaching graph with deterministic neighbor ordering. Its edge costs are chosen so the Manhattan-distance heuristic used by A* is admissible and consistent.
