@@ -132,7 +132,7 @@ I keep project experience separate from topics I am still studying. The reposito
 
 ## Portfolio roadmap
 
-See [PORTFOLIO_ROADMAP.md](PORTFOLIO_ROADMAP.md) for project status, evidence, limitations, and next engineering improvements.
+See [PORTFOLIO_ROADMAP.md](PORTFOLIO_ROADMAP.md) for project status, evidence, limitations, and next engineering improvements. See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting configuration, deployment steps, and production-safety notes.
 
 ## Connect
 
