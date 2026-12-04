@@ -2,7 +2,7 @@ name: DSA Visualizer CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
     paths:
       - "projects/DSA-Visualizer/**"
       - ".github/workflows/dsa-visualizer.yml"
