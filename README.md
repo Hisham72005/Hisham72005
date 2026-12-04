@@ -6,6 +6,7 @@
 I enjoy turning computer-science concepts into practical software. I am building a portfolio across application development, backend engineering, databases, systems, and problem solving—with an emphasis on readable code, tests, and honest documentation.
 
 [![Student Management System CI](https://github.com/Hisham72005/StudentManagementSystem/actions/workflows/ci.yml/badge.svg)](https://github.com/Hisham72005/StudentManagementSystem/actions/workflows/ci.yml)
+[![DSA Visualizer CI](https://github.com/Hisham72005/Hisham72005/actions/workflows/dsa-visualizer.yml/badge.svg)](https://github.com/Hisham72005/Hisham72005/actions/workflows/dsa-visualizer.yml)
 [![SemesterScore CI](https://github.com/Hisham72005/SemesterScore/actions/workflows/ci.yml/badge.svg)](https://github.com/Hisham72005/SemesterScore/actions/workflows/ci.yml)
 
 ## About me
@@ -18,7 +19,21 @@ I enjoy turning computer-science concepts into practical software. I am building
 
 ## Featured projects
 
-### 1. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
+### 1. [AlgoLab — DSA Visualizer](projects/DSA-Visualizer/)
+
+An interactive algorithms lab built with React, TypeScript, Vite, and Vitest.
+
+- Five sorting algorithms: Bubble, Selection, Insertion, Merge, and Quick Sort
+- Linear and Binary Search visualizations
+- Step-by-step playback with play, pause, previous, next, reset, and speed controls
+- Live comparison, swap, and write counters
+- Big-O complexity explanations and algorithm notes
+- Unit tests for sorting/searching correctness and edge cases
+- GitHub Actions CI for tests and production build
+
+**Status:** Initial interactive v1 implemented; automated checks run through GitHub Actions.
+
+### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
 
 - Student registration, Argon2 password hashing, JWT access tokens, and server-side role-based authorization
@@ -31,7 +46,7 @@ A full-stack academic records application built with React, TypeScript, FastAPI,
 
 **Status:** Feature-complete academic MVP. Hosting and production security review remain separate steps; it is not an institution-approved production system.
 
-### 2. [SemesterScore](https://github.com/Hisham72005/SemesterScore)
+### 3. [SemesterScore](https://github.com/Hisham72005/SemesterScore)
 A C11 command-line GPA calculator.
 
 - Credit-weighted semester GPA and cumulative GPA estimation
@@ -45,7 +60,7 @@ A C11 command-line GPA calculator.
 **Frontend:** React, Vite, HTML, CSS  
 **Backend:** FastAPI, REST APIs, Pydantic  
 **Data:** PostgreSQL, SQLAlchemy  
-**Engineering tools:** Git, GitHub Actions, Docker Compose, Alembic, Pytest
+**Testing & engineering:** Vitest, Pytest, Git, GitHub Actions, Docker Compose, Alembic
 
 ## Computer science interests
 
@@ -63,11 +78,10 @@ I keep project experience separate from topics I am still studying. The reposito
 See [PORTFOLIO_ROADMAP.md](PORTFOLIO_ROADMAP.md) for project status and acceptance criteria.
 
 Next projects I plan to build:
-1. Data Structures & Algorithms Visualizer
-2. Operating Systems Simulator
-3. Database-backed Inventory API
-4. Reproducible Machine Learning Study
-5. Network Monitoring Utility
+1. Operating Systems Simulator
+2. Database-backed Inventory API
+3. Reproducible Machine Learning Study
+4. Network Monitoring Utility
 
 ## Connect
 
