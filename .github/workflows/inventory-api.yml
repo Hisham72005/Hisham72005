@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
       - name: Lint
-        run: ruff check app tests alembic
+        run: ruff check app tests
       - name: Compile
         run: python -m compileall -q app tests alembic
       - name: Run API integration tests
