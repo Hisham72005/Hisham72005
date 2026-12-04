@@ -184,7 +184,7 @@ export default function DataStructures() {
             {mode === "graph" && (
               <>
                 <label htmlFor="ds-method">TRAVERSAL</label>
-                <select id="ds-method" value={graphMethod} onChange={(event) => setGraphMethod(event.target.value as TraversalMethod)}>
+                <select id="ds-method" value={graphMethod} onChange={(event) => { setGraphPlaying(false); setGraphSteps([]); setGraphIndex(0); setGraphMethod(event.target.value as TraversalMethod); }}>
                   <option value="BFS">Breadth-first search (BFS)</option>
                   <option value="DFS">Depth-first search (DFS)</option>
                 </select>
