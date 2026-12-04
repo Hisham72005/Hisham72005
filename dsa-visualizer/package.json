@@ -1,0 +1,14 @@
+{
+  "name": "dsa-lab-visualizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive sorting and searching algorithm visualizer",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 5173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
