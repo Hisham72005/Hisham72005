@@ -22,6 +22,60 @@ const SEARCH_OPTIONS: { id: SearchAlgorithm; name: string; best: string; average
   { id: "binary", name: "Binary Search", best: "O(1)", average: "O(log n)", worst: "O(log n)", space: "O(1)", note: "Repeatedly halves the search interval. This visualizer sorts a copy first; the displayed comparisons exclude that preprocessing cost." },
 ];
 
+const ALGORITHM_PSEUDOCODE: Record<SortAlgorithm | SearchAlgorithm, string[]> = {
+  bubble: ["for end from n − 1 down to 1:", "  for i from 0 to end − 1:", "    compare values[i] and values[i + 1]", "    if left value > right value: swap", "  mark end position sorted", "array is sorted"],
+  selection: ["for start from 0 to n − 1:", "  minIndex ← start", "  compare each remaining value", "  update minIndex when a smaller value appears", "  swap values[start] and values[minIndex]", "array is sorted"],
+  insertion: ["for i from 1 to n − 1:", "  key ← values[i]", "  while previous value > key:", "    shift previous value right", "  insert key into the gap", "array is sorted"],
+  merge: ["mergeSort(left, right):", "  divide range into two halves", "  recursively sort both halves", "  compare front values and write smaller", "  copy remaining values", "return merged range"],
+  quick: ["quickSort(low, high):", "  choose pivot", "  compare each value with pivot", "  move smaller values to left partition", "  place pivot in final position", "recurse on both partitions"],
+  linear: ["for each value from left to right:", "  compare value with target", "  if equal: return found index", "return not found"],
+  binary: ["while low ≤ high:", "  middle ← floor((low + high) / 2)", "  compare middle value with target", "  discard the half that cannot contain target", "return not found"],
+};
+
+function getActiveCodeLine(mode: AlgorithmMode, algorithm: SortAlgorithm | SearchAlgorithm, message: string | undefined): number {
+  if (!message) return -1;
+  if (message.startsWith("Complete.")) return mode === "sorting" ? 5 : 3;
+  if (algorithm === "bubble") {
+    if (message.startsWith("Compare")) return 2;
+    if (message.startsWith("Swap")) return 3;
+    if (message.startsWith("Pass complete")) return 4;
+  }
+  if (algorithm === "selection") {
+    if (message.startsWith("Check whether")) return 2;
+    if (message.startsWith("Place the minimum")) return 4;
+  }
+  if (algorithm === "insertion") {
+    if (message.startsWith("Take ")) return 1;
+    if (message.startsWith("Compare key")) return 2;
+    if (message.startsWith("Shift ")) return 3;
+    if (message.startsWith("Insert ")) return 4;
+  }
+  if (algorithm === "merge") {
+    if (message.startsWith("Divide")) return 1;
+    if (message.startsWith("Merge ")) return 3;
+    if (message.startsWith("Copy ")) return 4;
+    if (message.startsWith("The range")) return 5;
+  }
+  if (algorithm === "quick") {
+    if (message.startsWith("Choose ")) return 1;
+    if (message.startsWith("Compare ")) return 2;
+    if (message.startsWith("Move ")) return 3;
+    if (message.startsWith("Pivot ")) return 4;
+  }
+  if (algorithm === "linear") {
+    if (message.startsWith("Compare target")) return 1;
+    if (message.startsWith("Found ")) return 2;
+    if (message.startsWith("Target ")) return 3;
+  }
+  if (algorithm === "binary") {
+    if (message.startsWith("Check the middle")) return 2;
+    if (message.startsWith("Target is")) return 3;
+    if (message.startsWith("Found ")) return 3;
+    if (message.startsWith("Target ")) return 4;
+  }
+  return -1;
+}
+
 const makeArray = (size: number) =>
   Array.from({ length: size }, () => Math.floor(Math.random() * 91) + 8);
 
@@ -48,6 +102,7 @@ export default function App() {
   const progress = steps.length > 1 ? (stepIndex / (steps.length - 1)) * 100 : 0;
   const isComplete = steps.length > 0 && stepIndex === steps.length - 1;
   const maxValue = Math.max(...displayValues, 1);
+  const activeCodeLine = getActiveCodeLine(mode, mode === "sorting" ? sortAlgorithm : searchAlgorithm, currentStep?.message);
 
   const barStates = useMemo(() => {
     const active = new Set(currentStep?.active ?? []);
@@ -265,6 +320,18 @@ export default function App() {
               </div>
             </article>
           </div>
+
+          <section className="algorithm-code-panel" aria-label="Synchronized algorithm pseudocode">
+            <div className="algorithm-code-heading">
+              <div><span>CODE WALKTHROUGH</span><strong>{selected.name}</strong></div>
+              <span>LIVE STEP HIGHLIGHT</span>
+            </div>
+            <ol>
+              {ALGORITHM_PSEUDOCODE[mode === "sorting" ? sortAlgorithm : searchAlgorithm].map((line, index) => (
+                <li key={`${mode}-${selected.name}-${index}`} className={activeCodeLine === index ? "active" : ""}><code>{line}</code></li>
+              ))}
+            </ol>
+          </section>
         </section>
 
         <DataStructures />
