@@ -77,6 +77,8 @@ Quick Sort uses a last-element pivot with Lomuto partitioning. The displayed O(l
 | BFS / DFS | O(V + E) | Adjacency-list traversal |
 
 The stack, queue, and linked-list panels use arrays as a concise visual state model; the linked-list panel demonstrates pointer order conceptually rather than allocating JavaScript node objects. The BST is represented by actual recursive nodes. The graph is a fixed, undirected teaching graph with deterministic alphabetical neighbor ordering.
+These rows describe the conventional abstract data-type costs. The React demo uses immutable state updates and array copies for rendering, so the UI's actual update work includes copying overhead; it is intended to teach operation semantics, not benchmark runtime.
+
 
 ## How the visualizer works
 
