@@ -32,9 +32,9 @@ static void test_round_robin(void) {
     const Process p[] = {{1, 0, 5, 0}, {2, 1, 3, 0}};
     Schedule s;
     assert(run_scheduler(SCHEDULE_ROUND_ROBIN, p, 2, 2, &s) == 0);
-    assert(s.metrics[0].completion_time == 9);
+    assert(s.metrics[0].completion_time == 8);
     assert(s.metrics[1].completion_time == 7);
-    assert(s.metrics[0].waiting_time == 4);
+    assert(s.metrics[0].waiting_time == 3);
     assert(s.metrics[1].waiting_time == 3);
 }
 static void test_idle_cpu(void) {
