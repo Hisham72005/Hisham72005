@@ -32,7 +32,7 @@ An interactive algorithms lab built with React, TypeScript, Vite, and Vitest.
 - Vitest coverage for algorithms, BST operations, and graph traversal
 - GitHub Actions CI for tests and the TypeScript/Vite production build
 
-**Status:** v2 data-structure modules implemented on a feature branch; CI verification and review are next.
+**Status:** v2 implemented; GitHub Actions tests and production build pass. Pull request #2 is open for review.
 
 ### 2. [Student Management System](https://github.com/Hisham72005/StudentManagementSystem)
 A full-stack academic records application built with React, TypeScript, FastAPI, SQLAlchemy, and PostgreSQL.
